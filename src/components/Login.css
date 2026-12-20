@@ -1,11 +1,10 @@
-/* =========================
-   Base Reset
-========================= */
+/* Government institutional login */
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  font-family: var(--gov-font, "Public Sans", "Segoe UI", system-ui, sans-serif);
 }
 
 body {
@@ -13,107 +12,71 @@ body {
   background: #ffffff;
 }
 
-/* =========================
-   Layout Wrapper
-========================= */
 .login-page {
+  position: relative;
   min-height: 100vh;
   overflow: hidden;
+  isolation: isolate;
+}
+
+.login-page-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: blur(10px);
+  transform: scale(1.04);
+  pointer-events: none;
 }
 
 .login-wrapper {
+  position: relative;
+  z-index: 1;
   display: flex;
+  align-items: center;
+  justify-content: center;
   min-height: 100vh;
   width: 100%;
-  overflow: hidden;
+  padding: 32px 20px;
 }
 
-/* =========================
-   Left Illustration Panel
-========================= */
-.login-left {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 40px;
-  background: #ffffff;
-}
-
-.login-left img {
-  max-width: 560px;
-  width: 100%;
-  height: auto;
-}
-
-/* =========================
-   Right Form Panel
-========================= */
-.login-right {
-  flex: 1;
-  background: #0d73e8;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-top-left-radius: 40px;
-  border-bottom-left-radius: 40px;
-  position: relative;
-  padding: 40px 20px;
-  overflow: hidden;
-}
-
-/* Decorative Curves */
-.login-right::after {
-  content: "";
-  position: absolute;
-  bottom: -80px;
-  right: -80px;
-  width: 320px;
-  height: 320px;
-  border: 2px solid rgba(255, 255, 255, 0.35);
-  border-radius: 50%;
-}
-
-.login-right::before {
-  content: "";
-  position: absolute;
-  bottom: -120px;
-  right: -120px;
-  width: 400px;
-  height: 400px;
-  border: 2px solid rgba(255, 255, 255, 0.15);
-  border-radius: 50%;
-}
-
-/* =========================
-   Login Card
-========================= */
 .login-card {
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.94);
   width: 100%;
-  max-width: 380px;
-  border-radius: 16px;
-  padding: 28px 26px 30px;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
-  z-index: 2;
+  max-width: 420px;
+  border-radius: var(--gov-radius, 4px);
+  padding: 32px 28px 30px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+  border: 1px solid var(--gov-border, #dfe1e2);
+}
+
+.login-brand-logo {
+  display: block;
+  margin: 0 auto 20px 8%;
+  max-width: min(280px, 72vw);
+  width: auto;
+  height: auto;
+  object-fit: contain;
 }
 
 .login-title {
-  font-size: 26px;
+  font-size: 24px;
   font-weight: 700;
-  color: #1f2933;
+  color: var(--gov-banner-text, #000000);
   margin-bottom: 6px;
+  letter-spacing: 0.02em;
+  text-align: center;
 }
 
 .login-subtitle {
   font-size: 15px;
-  color: #6b7280;
+  color: var(--gov-muted, #565c65);
   margin-bottom: 22px;
+  text-align: center;
 }
 
-/* =========================
-   Input Group
-========================= */
 .input-group {
   position: relative;
   margin-bottom: 16px;
@@ -122,109 +85,82 @@ body {
 .input-group input {
   width: 100%;
   padding: 12px 14px 12px 42px;
-  border: 1.5px solid #e5e7eb;
-  border-radius: 999px;
+  border: 2px solid var(--gov-border, #dfe1e2);
+  border-radius: var(--gov-radius, 4px);
   font-size: 14px;
-  color: #1f2933;
-  background: #ffffff;
+  color: var(--gov-text, #1b1b1b);
+  background: var(--gov-surface);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .input-group input::placeholder {
-  color: #9ca3af;
+  color: var(--gov-muted-light);
 }
 
 .input-group input:focus {
   outline: none;
-  border-color: #0d73e8;
-  box-shadow: 0 0 0 3px rgba(13, 115, 232, 0.15);
+  border-color: var(--gov-border);
+  box-shadow: var(--gov-focus-ring);
 }
 
-/* Input Icons */
 .input-group .icon {
   position: absolute;
   left: 16px;
   top: 50%;
   transform: translateY(-50%);
   font-size: 16px;
-  color: #9ca3af;
+  color: var(--gov-muted-light);
   pointer-events: none;
 }
 
-/* =========================
-   Login Button
-========================= */
 .login-button {
   width: 100%;
   margin-top: 10px;
   padding: 12px;
-  background: #0d73e8;
+  background: var(--gov-primary, #b8a066);
   border: none;
-  border-radius: 999px;
-  color: #ffffff;
+  border-radius: var(--gov-radius, 4px);
+  color: var(--gov-banner-text, #3f382e);
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
-  transition: background 0.2s, box-shadow 0.2s;
+  transition: background 0.2s;
 }
 
 .login-button:hover:not(:disabled) {
-  background: #0b63c7;
-  box-shadow: 0 6px 16px rgba(13, 115, 232, 0.35);
+  background: var(--gov-primary-hover, #a08f58);
+  box-shadow: none;
 }
 
 .login-button:disabled {
-  background: #9ca3af;
+  background: var(--gov-muted-light);
   cursor: not-allowed;
 }
 
-/* =========================
-   Forgot Password
-========================= */
 .forgot-password {
   margin-top: 14px;
   font-size: 13px;
-  color: #6b7280;
-  text-align: left;
+  color: var(--gov-muted, #565c65);
+  text-align: center;
 }
 
 .forgot-password a {
-  color: #0d73e8;
-  text-decoration: none;
+  color: var(--gov-primary, #a08f58);
+  text-decoration: underline;
+  font-weight: 600;
 }
 
 .forgot-password a:hover {
-  text-decoration: underline;
-}
-
-/* =========================
-   Responsive
-========================= */
-@media (max-width: 900px) {
-  .login-wrapper {
-    flex-direction: column;
-  }
-
-  .login-left {
-    display: none;
-  }
-
-  .login-right {
-    border-radius: 0;
-  }
+  color: var(--gov-primary-hover, #8a7b4a);
 }
 
 @media (max-width: 640px) {
-  .login-right {
+  .login-wrapper {
     padding: 24px 16px;
   }
 
   .login-card {
-    max-width: 420px;
-    margin: 12px auto 24px;
-    border-radius: 14px;
-    padding: 22px 20px 24px;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.14);
+    padding: 26px 20px 24px;
   }
 
   .login-title {
@@ -245,20 +181,16 @@ body {
     font-size: 14px;
     padding: 12px;
   }
-
-  .forgot-password {
-    text-align: center;
-  }
 }
 
 @media (max-width: 480px) {
-  .login-right {
-    padding: 18px 12px;
+  .login-card {
+    padding: 22px 16px 20px;
   }
 
-  .login-card {
-    padding: 18px 16px 20px;
-    border-radius: 12px;
+  .login-brand-logo {
+    max-width: min(240px, 70vw);
+    margin-bottom: 18px;
   }
 
   .input-group input {

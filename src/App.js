@@ -8,6 +8,7 @@ import ListPage from './pages/ListPage';
 import Login from './components/Login';
 import ProtectedRoute from './components/ProtectedRoute';
 import './App.css';
+import './gov-theme.css';
 
 function AppContent() {
   const location = useLocation();

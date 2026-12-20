@@ -11,7 +11,7 @@ const ConfirmDeleteByNameModal = ({
   const isMatch = inputValue.trim() === name;
 
   return (
-    <div className="modal-overlay" onClick={() => !isDeleting && onClose()}>
+    <div className="modal-overlay modal-overlay--delete" onClick={() => !isDeleting && onClose()}>
       <div className="modal-content delete-modal" onClick={(e) => e.stopPropagation()}>
         <div className="delete-modal-header">
           <div>

@@ -156,7 +156,7 @@ const FormList = ({ searchTerm = '', onSearchTermChange, onFormsLoaded, onViewSu
         />
       )}
       {deleteModal.isOpen && (
-        <div className="modal-overlay" onClick={closeDeleteModal}>
+        <div className="modal-overlay modal-overlay--delete" onClick={closeDeleteModal}>
           <div className="modal-content delete-modal" onClick={(e) => e.stopPropagation()}>
             <div className="delete-modal-header">
               <div>

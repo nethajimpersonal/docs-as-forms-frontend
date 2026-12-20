@@ -4,6 +4,7 @@ import Subnav from '../components/Subnav';
 import FormList from '../components/FormList';
 import FormSubmissions from '../components/FormRecents';
 import FormSaved from '../components/FormSaved';
+import ListPageWatermark from '../components/ListPageWatermark';
 
 const ListPage = ({ isDarkMode, onToggleDarkMode }) => {
   const [searchTerm, setSearchTerm] = useState('');
@@ -28,6 +29,7 @@ const ListPage = ({ isDarkMode, onToggleDarkMode }) => {
 
   return (
     <div className="form-list-page">
+      <ListPageWatermark />
       <Topbar actionLabel="New Form" actionPath="/create" isDarkMode={isDarkMode} onToggleDarkMode={onToggleDarkMode} />
       <Subnav
         tabs={['All Forms', 'Submissions', 'Saved']}

@@ -7,6 +7,7 @@ const FormFiller = ({ form, onClose }) => {
   const [formData, setFormData] = useState({});
   const [fieldErrors, setFieldErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showCancelConfirm, setShowCancelConfirm] = useState(false);
   const sections = JSON.parse(form.fields.sections);
   const fontFamily = form.fields?.style?.font_family || 'Default';
   const fontSize = form.fields?.style?.font_size ? `${form.fields.style.font_size} pt` : 'Default';
@@ -19,7 +20,7 @@ const FormFiller = ({ form, onClose }) => {
     }
   };
 
-  const submitForm = async (closeAfterSubmit) => {
+  const submitForm = async () => {
     if (isSubmitting) {
       return;
     }
@@ -43,14 +44,8 @@ const FormFiller = ({ form, onClose }) => {
       link.parentNode.removeChild(link);
       window.URL.revokeObjectURL(url);
 
-      if (closeAfterSubmit) {
-        toast.success('Form submitted and will be downloaded!');
-        onClose();
-      } else {
-        setFormData({});
-        setFieldErrors({});
-        toast.success('Form submitted! Enter another set of values.');
-      }
+      toast.success('Form submitted and will be downloaded!');
+      onClose();
     } catch (error) {
       // Handle validation errors from backend
       if (error.response?.data?.detail?.keys_not_in_document) {
@@ -71,18 +66,37 @@ const FormFiller = ({ form, onClose }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    await submitForm(true);
+    await submitForm();
   };
 
-  const handleSubmitAndContinue = async () => {
-    await submitForm(false);
+  const openCancelConfirm = () => {
+    if (!isSubmitting) {
+      setShowCancelConfirm(true);
+    }
+  };
+
+  const dismissCancelConfirm = () => {
+    setShowCancelConfirm(false);
+  };
+
+  const confirmCancel = () => {
+    setShowCancelConfirm(false);
+    onClose();
   };
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
-      <div className="modal-content filler-modal" onClick={(e) => e.stopPropagation()}>
+    <div className="modal-overlay modal-overlay--form">
+      <div className="modal-content filler-modal">
         <div className="filler-topbar">
-          <button className="filler-close" onClick={onClose} aria-label="Close">✕</button>
+          <button
+            className="filler-close"
+            onClick={openCancelConfirm}
+            aria-label="Close"
+            disabled={isSubmitting}
+            type="button"
+          >
+            ✕
+          </button>
         </div>
         <div className="filler-heading-row">
           <div className="filler-subtitle">{form.fields.title}</div>
@@ -111,7 +125,7 @@ const FormFiller = ({ form, onClose }) => {
                       value={formData[field.key] || ''}
                       onChange={(e) => handleInputChange(field.key, e.target.value)}
                       required
-                      style={fieldErrors[field.key] ? { borderColor: '#ef4444' } : {}}
+                      className={fieldErrors[field.key] ? 'field-input-error' : undefined}
                     />
                     <div className="filler-error">
                       {fieldErrors[field.key] && fieldErrors[field.key]}
@@ -122,14 +136,13 @@ const FormFiller = ({ form, onClose }) => {
             </div>
           ))}
           <div className="filler-actions">
-            <button type="button" className="secondary" onClick={onClose}>Cancel</button>
             <button
               type="button"
-              className="secondary add-another-btn"
-              onClick={handleSubmitAndContinue}
+              className="secondary filler-cancel-btn"
+              onClick={openCancelConfirm}
               disabled={isSubmitting}
             >
-              {isSubmitting ? 'Submitting...' : 'Submit & Add Another'}
+              Cancel
             </button>
             <button type="submit" className="primary" disabled={isSubmitting}>
               {isSubmitting ? 'Submitting...' : 'Submit'}
@@ -137,6 +150,23 @@ const FormFiller = ({ form, onClose }) => {
           </div>
         </form>
       </div>
+
+      {showCancelConfirm && (
+        <div className="modal-overlay modal-overlay--stacked" onClick={dismissCancelConfirm}>
+          <div className="modal-content confirm-modal" onClick={(e) => e.stopPropagation()}>
+            <h3>Cancel filling this form?</h3>
+            <p>Any values you entered will be discarded.</p>
+            <div className="confirm-actions">
+              <button className="secondary" type="button" onClick={dismissCancelConfirm}>
+                Keep editing
+              </button>
+              <button className="danger" type="button" onClick={confirmCancel}>
+                Yes, cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

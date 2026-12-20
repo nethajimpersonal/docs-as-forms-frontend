@@ -9,7 +9,7 @@ const SaveAsModal = ({
   isSaving = false
 }) => {
   return (
-    <div className="modal-overlay" onClick={onClose}>
+    <div className="modal-overlay modal-overlay--save" onClick={onClose}>
       <div className="modal-content save-as-modal" onClick={(e) => e.stopPropagation()}>
         <div className="save-as-header">
           <div>

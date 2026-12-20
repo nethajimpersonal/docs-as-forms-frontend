@@ -179,7 +179,7 @@ const FormCreator = () => {
                       value={field.key}
                       onChange={(e) => updateField(sectionIndex, fieldIndex, 'key', e.target.value)}
                       required
-                      style={fieldErrors[field.key] ? { borderColor: '#ef4444' } : {}}
+                      className={fieldErrors[field.key] ? 'field-input-error' : undefined}
                     />
                     <div className="creator-error">
                       {fieldErrors[field.key] && fieldErrors[field.key]}
