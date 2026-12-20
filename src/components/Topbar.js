@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import MasterLogo from './MasterLogo';
 
 const Topbar = ({ actionLabel, actionPath, isDarkMode, onToggleDarkMode }) => {
   const navigate = useNavigate();
@@ -18,7 +19,8 @@ const Topbar = ({ actionLabel, actionPath, isDarkMode, onToggleDarkMode }) => {
     <>
       <div className="topbar">
         <div className="topbar-left">
-          <div className="logo">D2F</div>
+          <MasterLogo className="master-logo--brand" />
+          <div className="firm-title">ASHWANTH LAW ASSOCIATES</div>
         </div>
         <div className="topbar-right">
           <button
@@ -38,7 +40,7 @@ const Topbar = ({ actionLabel, actionPath, isDarkMode, onToggleDarkMode }) => {
       </div>
 
       {showLogoutConfirm && (
-        <div className="modal-overlay" onClick={cancelLogout}>
+        <div className="modal-overlay modal-overlay--confirm" onClick={cancelLogout}>
           <div className="modal-content confirm-modal" onClick={(e) => e.stopPropagation()}>
             <h3>Logout?</h3>
             <p>You will be signed out of Docs as Forms.</p>

@@ -189,7 +189,7 @@ const FormSubmissions = ({ formId, forms = [], onFormChange }) => {
       </div>
 
       {viewingValues && (
-        <div className="modal-overlay" onClick={() => setViewingValues(null)}>
+        <div className="modal-overlay modal-overlay--detail" onClick={() => setViewingValues(null)}>
           <div
             className="modal-content recents-values-modal"
             onClick={(e) => e.stopPropagation()}

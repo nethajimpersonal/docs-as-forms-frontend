@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { login as loginAPI } from '../services/apiService';
 import { useAuth } from '../context/AuthContext';
+import { MASTER_LOGO_WATERMARK_SRC } from './MasterLogo';
 import './Login.css';
 
 function Login() {
@@ -41,53 +42,59 @@ function Login() {
     }
   };
 
+  const courtBgSrc = `${process.env.PUBLIC_URL || ''}/court-bg.jpg`;
+
   return (
     <div className="login-page">
+      <div
+        className="login-page-backdrop"
+        aria-hidden="true"
+        style={{ backgroundImage: `url(${courtBgSrc})` }}
+      />
       <div className="login-wrapper">
-        <div className="login-left">
-          <img src="/lg-bg.jpg" alt="Login Illustration" />
-        </div>
+        <div className="login-card">
+          <img
+            className="login-brand-logo"
+            src={MASTER_LOGO_WATERMARK_SRC}
+            alt="Ashwanth Law Associates"
+          />
+          <div className="login-title">Welcome!</div>
+          <div className="login-subtitle">Sign In to Get Started</div>
 
-        <div className="login-right">
-          <div className="login-card">
-            <div className="login-title">Welcome!</div>
-            <div className="login-subtitle">Sign In to Get Started</div>
-
-            <form onSubmit={handleSubmit}>
-              <div className="input-group">
-                <span className="icon">👤</span>
-                <input
-                  type="text"
-                  placeholder="Username"
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  autoComplete="username"
-                  disabled={loading}
-                  required
-                />
-              </div>
-
-              <div className="input-group">
-                <span className="icon">🔒</span>
-                <input
-                  type="password"
-                  placeholder="Password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  autoComplete="current-password"
-                  disabled={loading}
-                  required
-                />
-              </div>
-
-              <button type="submit" className="login-button" disabled={loading}>
-                {loading ? 'Logging in…' : 'Login'}
-              </button>
-            </form>
-
-            <div className="forgot-password">
-              <a href="#">Forgot Password</a>
+          <form onSubmit={handleSubmit}>
+            <div className="input-group">
+              <span className="icon">👤</span>
+              <input
+                type="text"
+                placeholder="Username"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                autoComplete="username"
+                disabled={loading}
+                required
+              />
             </div>
+
+            <div className="input-group">
+              <span className="icon">🔒</span>
+              <input
+                type="password"
+                placeholder="Password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                autoComplete="current-password"
+                disabled={loading}
+                required
+              />
+            </div>
+
+            <button type="submit" className="login-button" disabled={loading}>
+              {loading ? 'Logging in…' : 'Login'}
+            </button>
+          </form>
+
+          <div className="forgot-password">
+            <a href="#">Forgot Password</a>
           </div>
         </div>
       </div>

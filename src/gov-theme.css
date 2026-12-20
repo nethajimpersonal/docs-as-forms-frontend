@@ -1,0 +1,712 @@
+/* Brand gradient — #FBF2B4 → #E48D6A */
+
+:root {
+	--gov-yellow: #fbf2b4;
+	--gov-coral: #e48d6a;
+	--gov-forest: #1b5e3a;
+	--gov-leaf: #4a9b4d;
+	--gov-leaf-hover: #3a7f3d;
+	--gov-gradient: linear-gradient(135deg, #fbf2b4 0%, #f0c08f 50%, #e48d6a 100%);
+	--gov-gradient-hover: linear-gradient(135deg, #f5eba0 0%, #eab482 50%, #d97f5e 100%);
+	--gov-gradient-soft: linear-gradient(160deg, #fefdf5 0%, #fbf0e6 50%, #fdf6f2 100%);
+	--gov-gradient-overlay: linear-gradient(135deg, rgba(251, 242, 180, 0.81) 0%, rgba(240, 192, 143, 0.81) 50%, rgba(228, 141, 106, 0.81) 100%);
+	--gov-banner: #e48d6a;
+	--gov-banner-text: #000000;
+	--gov-on-gradient: #000000;
+	--gov-primary: #e48d6a;
+	--gov-primary-hover: #d97f5e;
+	--gov-primary-active: #ce7556;
+	--gov-gold: #fbf2b4;
+	--gov-gold-muted: #efe39a;
+	--gov-gold-accent: #a8842a;
+	--gov-bg: #ffffff;
+	--gov-list-bg: #ebebeb;
+	--gov-list-overlay: rgba(235, 235, 235, 0.58);
+	--gov-list-watermark-size: min(58vw, 500px);
+	--gov-list-watermark-opacity: 0.48;
+	--gov-surface: #ffffff;
+	--gov-surface-alt: #fef9f4;
+	--gov-text: #3a3634;
+	--gov-text-secondary: #625855;
+	--gov-muted: #847b77;
+	--gov-muted-light: #9c9490;
+	--gov-border: #e8dcc6;
+	--gov-border-dark: #d4c2a8;
+	--gov-danger: #c97256;
+	--gov-danger-hover: #b5664c;
+	--gov-danger-bg: #fdeee8;
+	--gov-danger-border: #e6c4b4;
+	--gov-success: #c4982a;
+	--gov-success-bg: #fbf6dc;
+	--gov-warning-bg: #fbf4dc;
+	--gov-warning-border: #ebe0bc;
+	--gov-warning-text: #8f5520;
+	--gov-secondary-bg: #fbf6dc;
+	--gov-secondary-text: #433430;
+	--gov-primary-tint: #fdf8e4;
+	--gov-primary-border: #e2cdb0;
+	--gov-shadow: rgba(228, 141, 106, 0.12);
+	--gov-radius: 4px;
+	--gov-overlay: var(--gov-gradient-overlay);
+	--gov-overlay-dark: linear-gradient(135deg, rgba(200, 175, 90, 0.83) 0%, rgba(214, 128, 98, 0.84) 50%, rgba(160, 85, 65, 0.85) 100%);
+	--gov-font: "Public Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+	--gov-focus-ring: 0 0 0 3px rgba(228, 141, 106, 0.22);
+	--gov-dark-bg: #2a1f1a;
+	--gov-dark-surface: #3d2c25;
+	--gov-dark-surface-alt: #4d3830;
+	--gov-dark-border: #6b5348;
+	--gov-dark-text: #fff8f0;
+	--gov-dark-muted: #e8d0c4;
+	--gov-dark-accent: #fbf2b4;
+}
+
+.form-creator-page {
+	background: #ffffff;
+}
+
+/* ——— List page watermark ——— */
+.form-list-page {
+	position: relative;
+	isolation: isolate;
+	min-height: 100vh;
+	background: var(--gov-list-bg);
+}
+
+.list-page-watermark {
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+	background-image: url("./assets/master-logo-png.png");
+	background-repeat: no-repeat;
+	background-position: 50% 55%;
+	background-size: var(--gov-list-watermark-size);
+	opacity: var(--gov-list-watermark-opacity);
+}
+
+.form-list-page > :not(.list-page-watermark):not(.modal-overlay) {
+	position: relative;
+	z-index: 1;
+}
+
+.form-list-page > .modal-overlay {
+	position: fixed;
+	z-index: 1000;
+}
+
+.form-list-page .modal-overlay--default,
+.form-list-page .modal-overlay--form,
+.form-list-page .modal-overlay--stacked,
+.form-list-page .modal-overlay--delete,
+.form-list-page .modal-overlay--confirm,
+.form-list-page .modal-overlay--detail,
+.form-list-page .modal-overlay--save {
+	background: transparent;
+	backdrop-filter: none;
+	isolation: isolate;
+}
+
+.form-list-page .modal-overlay--default::before,
+.form-list-page .modal-overlay--form::before,
+.form-list-page .modal-overlay--delete::before,
+.form-list-page .modal-overlay--confirm::before,
+.form-list-page .modal-overlay--detail::before,
+.form-list-page .modal-overlay--save::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	background: var(--gov-list-overlay);
+	backdrop-filter: blur(18px);
+	-webkit-backdrop-filter: blur(18px);
+}
+
+.form-list-page .modal-overlay--default::after,
+.form-list-page .modal-overlay--form::after,
+.form-list-page .modal-overlay--delete::after,
+.form-list-page .modal-overlay--confirm::after,
+.form-list-page .modal-overlay--detail::after,
+.form-list-page .modal-overlay--save::after {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: 1;
+	pointer-events: none;
+	background: url("./assets/master-logo-png.png") center 55% / var(--gov-list-watermark-size) no-repeat;
+	opacity: var(--gov-list-watermark-opacity);
+	filter: none;
+}
+
+.form-list-page .modal-overlay--stacked::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	background: rgba(60, 50, 45, 0.42);
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+}
+
+.form-list-page .modal-overlay--stacked::after {
+	content: none;
+	display: none;
+}
+
+.form-list-page .modal-overlay > .modal-content {
+	position: relative;
+	z-index: 2;
+}
+
+.form-list-page:has(.modal-overlay) .list-page-watermark {
+	opacity: 0;
+}
+
+body.dark-mode .list-page-watermark {
+	opacity: 0.24;
+}
+
+body.dark-mode .form-list-page:has(.modal-overlay) .list-page-watermark {
+	opacity: 0;
+}
+
+/* ——— Header & subnav ——— */
+.form-list-page .topbar,
+.form-creator-page .topbar {
+	position: relative;
+	background: var(--gov-gradient);
+	border-bottom: none;
+	box-shadow: 0 2px 12px var(--gov-shadow);
+	color: var(--gov-banner-text);
+}
+
+.form-list-page .master-logo,
+.form-creator-page .master-logo {
+	display: block;
+	vertical-align: middle;
+}
+
+.form-list-page .master-logo--brand,
+.form-creator-page .master-logo--brand {
+	height: clamp(38px, 7.5vw, 50px);
+	width: auto;
+	max-width: 180px;
+	object-fit: contain;
+	object-position: center;
+	flex-shrink: 0;
+	margin: 0;
+	padding: 0;
+	border: none;
+	background: transparent;
+	border-radius: 0;
+}
+
+.form-list-page .master-logo--avatar,
+.form-creator-page .master-logo--avatar {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center;
+	display: block;
+	border-radius: 50%;
+	padding: 0;
+	border: none;
+	background: transparent;
+}
+
+.form-list-page .firm-title,
+.form-creator-page .firm-title {
+	margin: 0;
+	padding: 0;
+	background: transparent;
+	color: var(--gov-banner-text);
+	font-weight: 700;
+	font-size: clamp(13px, 1.9vw, 17px);
+	letter-spacing: 0.08em;
+	line-height: 1.25;
+	text-transform: uppercase;
+	max-width: min(320px, 52vw);
+	flex-shrink: 1;
+}
+
+.form-list-page .nav-links,
+.form-creator-page .nav-links {
+	color: rgba(0, 0, 0, 0.72);
+}
+
+.form-list-page .nav-links .active,
+.form-creator-page .nav-links .active {
+	background: transparent;
+	color: var(--gov-banner-text);
+	border-radius: 0;
+	padding: 6px 0;
+	border-bottom: 3px solid var(--gov-border);
+}
+
+.form-list-page .new-invoice-btn,
+.form-creator-page .new-invoice-btn {
+	border-radius: var(--gov-radius);
+	border: 2px solid var(--gov-border);
+	background: rgba(255, 255, 255, 0.9);
+	color: var(--gov-banner-text);
+	font-weight: 700;
+}
+
+.form-list-page .new-invoice-btn:hover,
+.form-creator-page .new-invoice-btn:hover {
+	background: #ffffff;
+	border-color: var(--gov-border-dark);
+	color: var(--gov-banner-text);
+}
+
+.form-list-page .logout-topbar-btn,
+.form-creator-page .logout-topbar-btn {
+	border-radius: var(--gov-radius);
+	background: rgba(255, 255, 255, 0.35);
+	border: 2px solid var(--gov-border);
+	color: var(--gov-banner-text);
+}
+
+.form-list-page .logout-topbar-btn:hover,
+.form-creator-page .logout-topbar-btn:hover {
+	background: rgba(255, 255, 255, 0.55);
+	border-color: var(--gov-border-dark);
+}
+
+.form-list-page .darkmode-toggle-btn,
+.form-creator-page .darkmode-toggle-btn {
+	border-radius: var(--gov-radius);
+	background: rgba(255, 255, 255, 0.35);
+	border: 2px solid var(--gov-border);
+	color: var(--gov-banner-text);
+	box-shadow: none;
+	transform: none;
+}
+
+.form-list-page .darkmode-toggle-btn:hover,
+.form-creator-page .darkmode-toggle-btn:hover {
+	background: rgba(255, 255, 255, 0.55);
+	border-color: var(--gov-border-dark);
+	transform: none;
+	box-shadow: none;
+}
+
+.form-list-page .darkmode-toggle-btn.is-dark,
+.form-creator-page .darkmode-toggle-btn.is-dark {
+	border-color: var(--gov-border);
+}
+
+.form-list-page .darkmode-toggle-btn.is-dark:hover,
+.form-creator-page .darkmode-toggle-btn.is-dark:hover {
+	border-color: var(--gov-border-dark);
+}
+
+.form-list-page .subnav,
+.form-creator-page .subnav {
+	background: var(--gov-surface);
+	border-bottom: 1px solid var(--gov-border);
+}
+
+.form-list-page .subnav-tabs .active,
+.form-creator-page .subnav-tabs .active {
+	color: var(--gov-banner-text);
+	font-weight: 700;
+}
+
+.form-list-page .subnav-tabs .active::after,
+.form-creator-page .subnav-tabs .active::after {
+	background: var(--gov-gradient);
+	border-radius: 0;
+	height: 4px;
+	bottom: -8px;
+}
+
+.form-list-page .section-title,
+.form-creator-page .section-title,
+.form-creator-page .creator-section-title,
+.form-creator-page .preview-title {
+	color: var(--gov-banner-text);
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	font-size: 15px;
+}
+
+/* ——— Buttons & controls ——— */
+.form-list-page .fix-btn,
+.form-creator-page .primary,
+.filler-actions .primary,
+.confirm-actions .danger,
+.delete-actions .danger,
+.login-button {
+	border-radius: var(--gov-radius);
+	box-shadow: none;
+	font-weight: 700;
+}
+
+.form-list-page .fix-btn,
+.form-creator-page .primary,
+.filler-actions .primary,
+.login-button {
+	background: var(--gov-gradient);
+	color: var(--gov-on-gradient);
+}
+
+.filler-actions .primary,
+.filler-actions .secondary {
+	padding: 15px 40px;
+	font-size: 17px;
+	min-width: 168px;
+}
+
+.form-list-page .fix-btn:hover,
+.form-creator-page .primary:hover,
+.filler-actions .primary:hover,
+.login-button:hover:not(:disabled) {
+	background: var(--gov-gradient-hover);
+	box-shadow: none;
+	transform: none;
+}
+
+.form-creator-page .secondary,
+.filler-actions .secondary,
+.confirm-actions .secondary,
+.delete-actions .secondary,
+.form-list-page .pdf-btn {
+	border-radius: var(--gov-radius);
+	background: var(--gov-secondary-bg);
+	color: var(--gov-secondary-text);
+	border: 2px solid var(--gov-border-dark);
+	box-shadow: none;
+	font-weight: 600;
+}
+
+.form-creator-page .danger,
+.confirm-actions .danger,
+.delete-actions .danger {
+	background: var(--gov-gradient);
+	color: var(--gov-on-gradient);
+}
+
+.confirm-actions .danger:hover,
+.delete-actions .danger:hover {
+	background: var(--gov-gradient-hover);
+	box-shadow: none;
+}
+
+.form-list-page .icon-btn {
+	border-radius: var(--gov-radius);
+	background: var(--gov-secondary-bg);
+	border: 1px solid var(--gov-border);
+}
+
+.form-list-page .icon-btn.danger {
+	background: var(--gov-danger-bg);
+	color: var(--gov-danger);
+	border-color: var(--gov-danger-border);
+}
+
+.form-list-page .icon-btn.recents-icon-btn,
+.form-list-page .icon-btn.recents-view-btn,
+.form-list-page .icon-btn.recents-save-btn {
+	background: var(--gov-secondary-bg);
+	color: var(--gov-primary);
+	border: 1px solid var(--gov-border);
+}
+
+.form-list-page .pill,
+.form-creator-page .pill,
+.form-list-page .search-box,
+.form-creator-page .search-box {
+	border-radius: var(--gov-radius);
+	border: 1px solid var(--gov-border);
+	background: var(--gov-surface);
+}
+
+.form-list-page .paid-badge {
+	border-radius: var(--gov-radius);
+	background: var(--gov-success-bg);
+	color: var(--gov-success);
+}
+
+/* ——— Cards & tables ——— */
+.form-list-page .list-header-row,
+.form-list-page .recents-header-row {
+	border-radius: var(--gov-radius);
+	border-color: var(--gov-border);
+	background: var(--gov-surface-alt);
+	color: var(--gov-muted);
+	box-shadow: none;
+}
+
+.form-list-page .invoice-row,
+.form-list-page .recents-row,
+.form-creator-page .creator-card,
+.form-creator-page .preview-card,
+.form-creator-page .creator-section-card {
+	border-radius: var(--gov-radius);
+	border: 1px solid var(--gov-border);
+	box-shadow: none;
+}
+
+.form-list-page .invoice-row:hover,
+.form-list-page .recents-row:hover {
+	transform: none;
+	background: var(--gov-primary-tint);
+	border-color: var(--gov-border);
+	box-shadow: inset 4px 0 0 var(--gov-border);
+}
+
+.form-list-page .description-tooltip {
+	background: var(--gov-gradient);
+	color: var(--gov-on-gradient);
+	border-radius: var(--gov-radius);
+}
+
+/* ——— Form filler & modals ——— */
+.filler-close {
+	border-radius: var(--gov-radius);
+	background: var(--gov-gradient);
+	color: var(--gov-banner-text);
+	box-shadow: none;
+}
+
+.filler-close:hover {
+	background: var(--gov-gradient-hover);
+}
+
+.filler-section {
+	background: var(--gov-surface-alt);
+	border: 2px solid var(--gov-border-dark);
+	border-radius: var(--gov-radius);
+	padding: 18px 18px 20px;
+	margin-bottom: 22px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.filler-section:last-of-type {
+	margin-bottom: 8px;
+}
+
+.filler-section-title {
+	margin: 0 0 16px;
+	padding-bottom: 10px;
+	border-bottom: 2px solid var(--gov-border-dark);
+	font-size: 14px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--gov-banner-text);
+}
+
+.filler-body .filler-section + .filler-section {
+	margin-top: 4px;
+}
+
+.filler-grid {
+	gap: 12px 16px;
+}
+
+.filler-meta-box {
+	border-color: var(--gov-border);
+	border-radius: var(--gov-radius);
+}
+
+.filler-subtitle {
+	color: var(--gov-banner-text);
+}
+
+.modal-content {
+	border-radius: var(--gov-radius);
+	border: 1px solid var(--gov-border);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.confirm-modal h3,
+.delete-modal-header h2,
+.recents-values-title,
+.save-as-header h2 {
+	color: var(--gov-banner-text);
+}
+
+.modal-overlay--default,
+.modal-overlay--form,
+.modal-overlay--stacked,
+.modal-overlay--delete,
+.modal-overlay--confirm,
+.modal-overlay--detail,
+.modal-overlay--save {
+	background: var(--gov-overlay);
+	backdrop-filter: none;
+}
+
+/* ——— Selects & inputs (app pages) ——— */
+.form-list-page .recents-form-select {
+	border-radius: var(--gov-radius);
+	border-color: var(--gov-border);
+}
+
+.form-list-page .recents-form-select:focus {
+	border-color: var(--gov-border);
+	box-shadow: var(--gov-focus-ring);
+}
+
+.form-list-page .recents-form-select option:checked {
+	background: var(--gov-primary-tint);
+	color: var(--gov-primary);
+}
+
+.form-creator-page input[type="text"],
+.form-creator-page textarea,
+.form-creator-page select,
+.filler-field input {
+	border-radius: var(--gov-radius);
+	border-color: var(--gov-border);
+}
+
+.form-creator-page input:focus,
+.form-creator-page textarea:focus,
+.form-creator-page select:focus,
+.filler-field input:focus {
+	border-color: var(--gov-border);
+	box-shadow: var(--gov-focus-ring);
+}
+
+.recents-value-row {
+	border-radius: var(--gov-radius);
+	border-color: var(--gov-border);
+	background: var(--gov-surface-alt);
+}
+
+/* ——— Dark mode ——— */
+body.dark-mode .form-list-page,
+body.dark-mode .form-creator-page {
+	--accent: var(--gov-dark-accent);
+}
+
+body.dark-mode .form-list-page .section-title,
+body.dark-mode .form-creator-page .section-title,
+body.dark-mode .filler-subtitle,
+body.dark-mode .confirm-modal h3,
+body.dark-mode .delete-modal-header h2 {
+	color: var(--gov-dark-text);
+}
+
+body.dark-mode .form-list-page .invoice-row:hover,
+body.dark-mode .form-list-page .recents-row:hover {
+	border-color: var(--gov-border);
+	box-shadow: inset 4px 0 0 var(--gov-border);
+}
+
+body.dark-mode .modal-overlay--default,
+body.dark-mode .modal-overlay--form,
+body.dark-mode .modal-overlay--stacked,
+body.dark-mode .modal-overlay--delete,
+body.dark-mode .modal-overlay--confirm,
+body.dark-mode .modal-overlay--detail,
+body.dark-mode .modal-overlay--save {
+	background: var(--gov-overlay-dark);
+}
+
+body.dark-mode .form-list-page .modal-overlay--default::before,
+body.dark-mode .form-list-page .modal-overlay--form::before,
+body.dark-mode .form-list-page .modal-overlay--delete::before,
+body.dark-mode .form-list-page .modal-overlay--confirm::before,
+body.dark-mode .form-list-page .modal-overlay--detail::before,
+body.dark-mode .form-list-page .modal-overlay--save::before {
+	background: rgba(42, 31, 26, 0.62);
+	backdrop-filter: blur(18px);
+	-webkit-backdrop-filter: blur(18px);
+}
+
+body.dark-mode .form-list-page .modal-overlay--stacked::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	background: rgba(0, 0, 0, 0.55);
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+}
+
+body.dark-mode .form-list-page .modal-overlay--stacked::after {
+	content: none;
+	display: none;
+}
+
+body.dark-mode .form-list-page .modal-overlay--default::after,
+body.dark-mode .form-list-page .modal-overlay--form::after,
+body.dark-mode .form-list-page .modal-overlay--delete::after,
+body.dark-mode .form-list-page .modal-overlay--confirm::after,
+body.dark-mode .form-list-page .modal-overlay--detail::after,
+body.dark-mode .form-list-page .modal-overlay--save::after {
+	opacity: 0.28;
+}
+
+body.dark-mode .form-list-page,
+body.dark-mode .form-creator-page {
+	background: linear-gradient(160deg, #2a1f1a 0%, #3d2c25 50%, #2a1f1a 100%);
+}
+
+body.dark-mode .form-list-page .topbar,
+body.dark-mode .form-creator-page .topbar {
+	background: var(--gov-gradient);
+	color: var(--gov-banner-text);
+}
+
+
+body.dark-mode .form-list-page .darkmode-toggle-btn.is-dark,
+body.dark-mode .form-creator-page .darkmode-toggle-btn.is-dark {
+	color: var(--gov-banner-text);
+}
+
+body.dark-mode .form-list-page .darkmode-toggle-btn.is-dark .toggle-label,
+body.dark-mode .form-creator-page .darkmode-toggle-btn.is-dark .toggle-label {
+	color: var(--gov-banner-text);
+}
+
+body.dark-mode .form-list-page .fix-btn,
+body.dark-mode .form-creator-page .primary,
+body.dark-mode .filler-actions .primary {
+	background: var(--gov-gradient);
+	color: var(--gov-on-gradient);
+}
+
+.field-input-error,
+.filler-field input.field-input-error,
+.form-creator-page input.field-input-error {
+	border-color: var(--gov-border) !important;
+	box-shadow: 0 0 0 2px var(--gov-border);
+}
+
+.delete-close,
+.confirm-actions .secondary,
+.confirm-actions .danger,
+.delete-actions .secondary,
+.delete-actions .danger {
+	border-radius: var(--gov-radius);
+}
+
+.Toastify__toast--success {
+	border-left: 4px solid var(--gov-border);
+}
+
+.Toastify__toast--error {
+	border-left: 4px solid var(--gov-border);
+}
+
+.Toastify__progress-bar {
+	background: var(--gov-gradient);
+}
+
+.login-page .login-title {
+	color: var(--gov-banner-text);
+}
+
+.login-page .login-button {
+	background: var(--gov-gradient);
+	color: var(--gov-on-gradient);
+}
+
+.login-page .login-button:hover:not(:disabled) {
+	background: var(--gov-gradient-hover);
+}
